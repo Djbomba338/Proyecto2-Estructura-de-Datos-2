@@ -1,23 +1,39 @@
-#include <cassert>
+#include <algorithm>
 #include <string>
 #include <iostream>
-#include <limits>
 
 using namespace std;
 
-int maxLikes(int i, int dif,int max, int ant, int*** mat,int a[], int likes[] ){
-    if(i == max ){
+int maxLikes(int i, int dif,int limite, int ant, int*** mat,int* a, int* likes ){
+    if(i == limite ){
         return 0;
     };
+
     if(mat[i][dif][ant] != -1){
-        int nuevaDif = dif + a[i];
-        int noBailo = maxLikes(i + 1, nuevaDif, max, 0, mat, a, likes);
-        if (nuevaDif > 0){
-            int bailo = maxLikes(i + 1, nuevaDif -1, max, 1, mat, a, likes);
-            int mejor = max_element(bailo,noBailo);
-        }
-        
-    }
+       return mat[i][dif][ant];
+    };
+
+    int nuevaDif = dif + a[i];
+    int noBailo = maxLikes(i + 1, nuevaDif,limite,0 ,mat,a,likes);
+    int ret = 0;
+
+    if(nuevaDif > 0){
+        int nuevosLikes = 0;
+        int bailo = maxLikes(i+1, nuevaDif-1,limite,1,mat,a,likes );
+        if(ant == 0){
+            nuevosLikes = likes[i];
+        }else{
+            nuevosLikes = likes[i]/2;
+        };
+        ret =max(nuevosLikes + bailo,noBailo);
+    }else{
+        ret = noBailo;
+    };
+
+    mat[i][dif][ant] = ret;
+
+    return ret;
+
 };
 
 int main()
@@ -55,8 +71,7 @@ int main()
         }
     }
 
-
-
-
+    int ret = maxLikes(0,0,k,0,mat,esGol,likes);
+    cout << ret;
     return 0;
 }
