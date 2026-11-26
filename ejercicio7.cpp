@@ -10,17 +10,17 @@ long long contarRemontadas(int arr[], int aux[],int inicio, int fin) {
         return 0;
     }
     int medio = (inicio + fin) / 2;
-    long long izquierda = contarRemontadas(arr, aux, inicio, medio);
-    long long derecha = contarRemontadas(arr, aux, medio + 1, fin);
-    long long cruzadas = 0;
+    long long izq = contarRemontadas(arr, aux, inicio, medio);
+    long long der = contarRemontadas(arr, aux, medio + 1, fin);
+    long long remontadasCruz = 0;
     int j = medio + 1;
 
     for (int i = inicio; i <= medio; i++) {
-        while (j <= fin && arr[i] > 2LL * arr[j]) {
+        while (j <= fin && arr[i] > 2 * arr[j]) {
             j++;
         }
 
-        cruzadas += j - (medio + 1);
+        remontadasCruz += j - (medio + 1);
     }
 
     int i = inicio;
@@ -48,7 +48,7 @@ long long contarRemontadas(int arr[], int aux[],int inicio, int fin) {
     }
 
 
-    return izquierda + derecha + cruzadas ;
+    return izq + der + remontadasCruz ;
 }
 
 int main()
