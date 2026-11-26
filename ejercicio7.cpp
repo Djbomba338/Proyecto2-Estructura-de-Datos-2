@@ -16,7 +16,7 @@ long long contarRemontadas(int arr[], int aux[],int inicio, int fin) {
     int j = medio + 1;
 
     for (int i = inicio; i <= medio; i++) {
-        while (j <= fin && arr[i] > 2LL * arr[j]) {
+        while (j <= fin && arr[i] > 2 * arr[j]) {
             j++;
         }
 
